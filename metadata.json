@@ -1,0 +1,6 @@
+{
+  "name": "Aakar Aesthetics",
+  "description": "Premier Plastic & Cosmetic Surgery Clinic in Nashik led by Dr. Kiran Nerkar. Specialized in breast surgery, body contouring, facial rejuvenation, and aesthetic care.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
