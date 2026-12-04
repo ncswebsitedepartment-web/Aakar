@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { beforeAfterCases } from '../data/siteData';
+import SEO from "../components/SEO";
 import { BeforeAfterCase } from '../types';
 import { CheckCircle2, Clock, Sparkles, SlidersHorizontal, Calendar, ArrowRight } from 'lucide-react';
 
@@ -14,6 +15,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({
   const [sliderPosition, setSliderPosition] = useState<number>(50);
 
   return (
+
     <section id="cases-section" className="py-16 sm:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -143,13 +145,13 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({
             </div>
 
             <div className="pt-2">
-              <button
+              {/* <button
                 onClick={() => onOpenAppointmentWithTreatment(selectedCase.procedure)}
                 className="w-full bg-[#456D30] text-white py-3.5 rounded-xl text-sm font-medium hover:bg-[#36671c] transition-all shadow-md flex items-center justify-center gap-2"
               >
                 <Calendar className="w-4 h-4 text-[#D4AF37]" />
                 <span>Consult Dr. Nerkar for Similar Procedure</span>
-              </button>
+              </button> */}
             </div>
 
           </div>
@@ -158,5 +160,8 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({
 
       </div>
     </section>
+   
   );
 };
+
+export default BeforeAfterGallery;

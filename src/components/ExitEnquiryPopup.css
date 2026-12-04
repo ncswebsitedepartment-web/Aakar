@@ -1,0 +1,678 @@
+/* ============================================================
+   EXIT ENQUIRY POPUP
+   ============================================================ */
+
+/* ================= OVERLAY ================= */
+
+.exit-enquiry-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 12px;
+
+    overflow-y: auto;
+
+    background: rgba(0, 0, 0, 0.58);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.exit-enquiry-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* ================= MODAL ================= */
+
+.exit-enquiry-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    max-height: 94vh;
+
+    box-sizing: border-box;
+
+    padding: 32px 30px 24px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    background: #fff;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.30);
+
+    transform:
+        translateY(20px) scale(0.98);
+
+    transition:
+        transform 0.3s ease;
+}
+
+.exit-enquiry-overlay.active .exit-enquiry-modal {
+    transform:
+        translateY(0) scale(1);
+}
+
+
+/* ================= CLOSE ================= */
+
+.exit-enquiry-close {
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #858585;
+
+    font:
+        300 30px/30px Arial,
+        sans-serif;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.exit-enquiry-close:hover {
+    color: #222;
+
+    transform:
+        rotate(90deg);
+}
+
+
+/* ================= HEADING ================= */
+
+.exit-enquiry-heading {
+    padding-right: 25px;
+}
+
+.exit-enquiry-heading h2 {
+    margin: 0;
+
+    color: #111;
+
+    font:
+        700 24px/1.2 Georgia,
+        "Times New Roman",
+        serif;
+}
+
+.exit-enquiry-heading h3 {
+    margin: 5px 0 0;
+
+    color: #3B842F;
+
+    font:
+        700 23px/1.25 Georgia,
+        "Times New Roman",
+        serif;
+}
+
+
+/* ================= DESCRIPTION ================= */
+
+.exit-enquiry-description {
+    margin: 17px 0 10px;
+
+    color: #777;
+
+    font:
+        13px/1.5 Arial,
+        sans-serif;
+}
+
+
+/* ================= REQUIREMENT ================= */
+
+.exit-requirement {
+    display: block;
+
+    width: 100%;
+    min-height: 90px;
+
+    box-sizing: border-box;
+
+    padding: 11px 13px;
+
+    border:
+        2px solid #222;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    resize: vertical;
+
+    background: #fff;
+
+    color: #333;
+
+    font:
+        15px/1.45 Arial,
+        sans-serif;
+}
+
+.exit-requirement::placeholder {
+    color: #b9bec5;
+}
+
+.exit-requirement:focus {
+    border-color: #3B842F;
+}
+
+
+/* ================= CALLBACK ================= */
+
+.exit-callback-section {
+    margin-top: 20px;
+
+    max-height: 180px;
+
+    opacity: 1;
+
+    overflow: hidden;
+
+    transition:
+        opacity 0.25s ease,
+        max-height 0.3s ease,
+        margin 0.3s ease;
+}
+
+.exit-enquiry-modal.form-expanded .exit-callback-section {
+    max-height: 0;
+
+    margin-top: 0;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.exit-callback-line {
+    margin: 0 0 12px;
+
+    color: #999;
+
+    font:
+        15px/1.4 Arial,
+        sans-serif;
+}
+
+.exit-callback-link,
+.exit-call-link {
+    color: #3B842F;
+
+    text-decoration: underline;
+}
+
+.exit-call-note {
+    margin: -3px 0 0;
+
+    color: #aaa;
+
+    font:
+        italic 11px/1.4 Arial,
+        sans-serif;
+}
+
+
+/* ================= EXTRA FIELDS ================= */
+
+.exit-extra-fields {
+    display: grid;
+
+    grid-template-rows: 0fr;
+
+    margin-top: 0;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        grid-template-rows 0.35s ease,
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        margin-top 0.35s ease;
+}
+
+.exit-extra-fields-inner {
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+.exit-enquiry-modal.form-expanded .exit-extra-fields {
+    grid-template-rows: 1fr;
+
+    margin-top: 13px;
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/* ================= LABEL ================= */
+
+.exit-form-label {
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: #888;
+
+    font:
+        600 12px/1.4 Arial,
+        sans-serif;
+}
+
+
+/* ================= PHONE ================= */
+
+.exit-phone-wrapper {
+    display: flex;
+
+    width: 100%;
+    height: 43px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border:
+        1px solid #d8d8d8;
+
+    border-radius: 10px;
+
+    background: #f8f8f8;
+}
+
+.exit-country-code {
+    display: flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 0 10px;
+
+    color: #555;
+
+    font:
+        14px Arial,
+        sans-serif;
+}
+
+.exit-india-flag {
+    font-size: 18px;
+
+    line-height: 1;
+}
+
+.exit-country-arrow {
+    color: #777;
+
+    font-size: 10px;
+}
+
+.exit-phone-input {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 100%;
+
+    box-sizing: border-box;
+
+    padding: 0 10px;
+
+    border: 0;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #333;
+
+    font:
+        15px Arial,
+        sans-serif;
+}
+
+.exit-phone-input::placeholder,
+.exit-email-input::placeholder {
+    color: #bfc3c8;
+}
+
+
+/* ================= WHATSAPP ================= */
+
+.exit-whatsapp {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 10px;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.exit-whatsapp input {
+    width: 15px;
+    height: 15px;
+
+    margin: 0;
+
+    accent-color: #3B842F;
+
+    flex-shrink: 0;
+}
+
+.exit-whatsapp-text {
+    color: #999;
+
+    font:
+        12px/1.4 Arial,
+        sans-serif;
+}
+
+
+/* ================= EMAIL ================= */
+
+.exit-email-input {
+    display: block;
+
+    width: 100%;
+    height: 43px;
+
+    box-sizing: border-box;
+
+    margin-top: 12px;
+
+    padding: 0 13px;
+
+    border:
+        1px solid #d8d8d8;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #f8f8f8;
+
+    color: #333;
+
+    font:
+        15px Arial,
+        sans-serif;
+}
+
+.exit-email-input:focus {
+    border-color: #3B842F;
+}
+
+
+/* ================= PRIVACY ================= */
+
+.exit-privacy-text {
+    margin: 5px 0 0;
+
+    color: #aaa;
+
+    font:
+        italic 10px/1.5 Arial,
+        sans-serif;
+}
+
+
+/* ================= CAPTCHA ================= */
+
+.exit-captcha-wrapper {
+    width: 100%;
+
+    margin-top: 15px;
+
+    overflow: visible;
+}
+
+.exit-captcha-widget {
+    min-height: 0;
+}
+
+.field-error {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #b33131;
+
+    font:
+        12px/1.4 Arial,
+        sans-serif;
+}
+
+
+/* ================= SUBMIT ================= */
+
+.exit-submit-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 42px;
+
+    box-sizing: border-box;
+
+    margin-top: 18px;
+
+    padding: 10px;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    background: #3B842F;
+
+    color: #fff;
+
+    font:
+        700 14px Arial,
+        sans-serif;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.exit-submit-button:hover {
+    background: #3B842F;
+
+    transform:
+        translateY(-1px);
+}
+
+.exit-submit-button:disabled {
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ================= MESSAGES ================= */
+
+.exit-success-message,
+.exit-error-message {
+    display: block;
+
+    margin-top: 12px;
+
+    padding: 10px 11px;
+
+    border-radius: 6px;
+
+    font:
+        12px/1.5 Arial,
+        sans-serif;
+
+    overflow-wrap: anywhere;
+}
+
+.exit-success-message {
+    background: #edf8ef;
+
+    border:
+        1px solid #c5e4c9;
+
+    color: #3b7d42;
+}
+
+.exit-error-message {
+    background: #fff1f1;
+
+    border:
+        1px solid #efcaca;
+
+    color: #b33131;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 575px) {
+
+    .exit-enquiry-overlay {
+        padding: 10px;
+    }
+
+    .exit-enquiry-modal {
+        max-width: 100%;
+
+        max-height: 94vh;
+
+        padding:
+            29px 20px 22px;
+
+        border-radius: 8px;
+    }
+
+    .exit-enquiry-heading h2 {
+        font-size: 21px;
+    }
+
+    .exit-enquiry-heading h3 {
+        font-size: 20px;
+    }
+
+    .exit-enquiry-description {
+        margin-top: 15px;
+
+        font-size: 12px;
+    }
+
+    .exit-requirement {
+        min-height: 85px;
+
+        font-size: 14px;
+    }
+
+    .exit-callback-line {
+        font-size: 14px;
+    }
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 380px) {
+
+    .exit-enquiry-modal {
+        padding:
+            26px 15px 20px;
+    }
+
+    .exit-enquiry-heading h2 {
+        font-size: 19px;
+    }
+
+    .exit-enquiry-heading h3 {
+        font-size: 18px;
+    }
+
+    .exit-callback-line {
+        font-size: 13px;
+    }
+
+    .exit-country-code {
+        gap: 4px;
+
+        padding:
+            0 7px;
+
+        font-size: 13px;
+    }
+
+    .exit-phone-input,
+    .exit-email-input {
+        font-size: 14px;
+    }
+
+    .exit-captcha-wrapper {
+        transform:
+            scale(0.88);
+
+        transform-origin:
+            left top;
+
+        width: 304px;
+
+        margin-bottom: -8px;
+    }
+}

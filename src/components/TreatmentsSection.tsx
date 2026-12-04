@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { treatmentsData } from '../data/siteData';
+import { useNavigate } from 'react-router-dom';
 import { Treatment, TreatmentCategory } from '../types';
 import { TreatmentDetailModal } from './TreatmentDetailModal';
 import { Sparkles, Clock, ShieldCheck, ArrowRight, Eye, Calendar } from 'lucide-react';
@@ -11,6 +12,7 @@ interface TreatmentsSectionProps {
 export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({
   onOpenAppointmentWithTreatment
 }) => {
+    const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState<TreatmentCategory>('all');
   const [selectedTreatment, setSelectedTreatment] = useState<Treatment | null>(null);
 
@@ -69,10 +71,15 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({
             >
               {/* Image Header */}
               <div className="relative h-56 w-full overflow-hidden bg-gray-100">
-                <img
+                {/* <img
                   src={treatment.image}
                   alt={treatment.title}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                /> */}
+                <img
+                  src={treatment.image}
+                  alt={treatment.title}
+                  className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 
@@ -120,7 +127,12 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({
                   </button>
 
                   <button
-                    onClick={() => onOpenAppointmentWithTreatment(treatment.title)}
+                   onClick={() => {
+  navigate('/contact');
+  setTimeout(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  }, 100);
+}}
                     className="w-full py-2.5 px-3 bg-[#456D30] hover:bg-[#36671c] text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
                   >
                     <Calendar className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -144,3 +156,5 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({
     </section>
   );
 };
+
+export default TreatmentsSection;

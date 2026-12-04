@@ -1,26 +1,29 @@
 import { DoctorProfile, Treatment, BeforeAfterCase, Testimonial, FAQItem } from '../types';
-import before1 from '../static/before1.jpeg';
-import after1 from '../static/after1.jpeg';
-import buccalfat from '../static/buccal fat.png';
-import breastagumatation from '../static/breast agumatation.png';
-import rhinoplasty from '../static/rhinoplasty.png';
-import tummytruck from '../static/tummytruck.png';
-import gynecomastia from '../static/gynecomastia.png';
-import liposuction from '../static/liposuction.png';
-import drimg from '../static/dr-img.webp';
+import before1 from '../assets/before.jpg';
+import after1 from '../assets/after.webp';
+import before2 from '../assets/before.jpg';
+import after2 from '../assets/after.webp';
+import before3 from '../assets/before.jpg';
+import after3 from '../assets/after.webp';
+import buccalfat from '../assets/buccal fat.png';
+import breastagumatation from '../assets/breast agumatation.png';
+import rhinoplasty from '../assets/rhinoplasty.png';
+import tummytruck from '../assets/tummytruck.png';
+import gynecomastia from '../assets/gynecomastia.png';
+import liposuction from '../assets/liposuction.png';
+import drimg from '../assets/dr-img.png';
+import heroimg from '../assets/hero-img.webp'
 
-export const HERO_IMAGE = 'https://lh3.googleusercontent.com/aida/AP1WRLvsogH_VMmDe0RH7e2cvVp4YCoiXSqYT8nicHUakEKp0MUffXExta_aGzh5rWJRODVj1xVHa9CMCPOCmi92v-OWzGVDeK8-VnD1E5CdEWx907nOHECu1blPWkiAmx3j8dsJMJS1XvbzaILIi_fn9Nk6qI6Y6xTAzPeJpRr0Qt1QzPWSd_r3o0_X3wcQrDmqj9Hb6dpAe_4A5t3NmI12EzhdsgdNzxUaZ6sJJk0eKYHuOstL7v_sBE80uBY';
+export const HERO_IMAGE = heroimg;
 
 export const doctorProfile: DoctorProfile = {
   name: 'Dr. Kiran Nerkar',
   title: 'Consultant Plastic, Reconstructive & Aesthetic Surgeon',
-  qualifications: 'M.Ch. (Plastic Surgery), MS (General Surgery), DNB, MBBS',
+  qualifications: ' MBBS,DNB (Plastic Surgery)',
   experienceYears: 16,
   surgeriesCount: 5200,
   bio: [
-    'Dr. Kiran Nerkar is a premier board-certified plastic and cosmetic surgeon practicing in Nashik, Maharashtra. With over 16 years of dedicated surgical excellence, Dr. Nerkar has built a reputation for achieving natural-looking, harmonized aesthetic results.',
-    'Trained at top national medical institutes and international centers of cosmetic surgical innovation, he combines refined technical precision with an artistic eye tailored to each patient\'s unique anatomical proportions.',
-    'At Aakar Aesthetics, Dr. Nerkar personally oversees every aspect of patient care—from individual consultation and meticulous pre-operative planning to advanced surgical execution and attentive post-operative recovery.'
+    'Dr. Kiran Nerkar provides individualized plastic, aesthetic and reconstructive surgical care in Nashik. Each treatment plan is developed after understanding the patient’s concerns, goals, anatomy and medical needs.    '
   ],
   specialties: [
     'Breast Surgery (Augmentation, Lift, Reduction)',
@@ -50,7 +53,7 @@ export const treatmentsData: Treatment[] = [
     title: 'Abdominoplasty (Tummy Tuck)',
     category: 'body',
     subtitle: 'Restore a firm, flat, and sculpted abdominal contour',
-    description: 'Abdominoplasty removes excess skin and stubborn fat deposits from the middle and lower abdomen while tightening weakened abdominal wall muscles (diastasis recti). Ideal following pregnancy or significant weight loss.',
+    description: 'Abdominal contouring for selected patients with excess skin and abdominal laxity.',
     image: tummytruck,
     duration: '2.5 - 3.5 Hours',
     anesthesia: 'General Anesthesia',
@@ -116,7 +119,7 @@ export const treatmentsData: Treatment[] = [
     title: '360° HD Liposuction & Contouring',
     category: 'body',
     subtitle: 'Precision ultrasonic sculpting for athletic body lines',
-    description: 'Advanced VASER-assisted and power-assisted liposuction targeting deep and superficial fat layers around the waist, flank, back, and thighs to highlight muscle definition.',
+    description: 'Body contouring for localized fat that may not respond to diet and exercise alone',
     image: liposuction,
     duration: '2 - 3 Hours',
     anesthesia: 'General / Tumescent Local',
@@ -138,7 +141,7 @@ export const treatmentsData: Treatment[] = [
     title: 'Aesthetic & Functional Rhinoplasty',
     category: 'face',
     subtitle: 'Nasal reshaping for facial balance and improved breathing',
-    description: 'Precision nose surgery modifying bony and cartilaginous structures to refine the tip, smooth dorsal bumps, narrow nostrils, or correct deviated septums.',
+    description: 'Nose reshaping surgery planned according to facial proportions, anatomy and individual goals.',
     image: rhinoplasty,
     duration: '2 - 3 Hours',
     anesthesia: 'General Anesthesia',
@@ -160,7 +163,7 @@ export const treatmentsData: Treatment[] = [
     title: 'Gynecomastia (Male Chest Reduction)',
     category: 'reconstructive',
     subtitle: 'Sculpt a firm, flat, masculine chest contour',
-    description: 'Surgical excision of enlarged glandular breast tissue combined with liposuction to eliminate excess chest fat in men, restoring confidence in fitted clothing.',
+    description: 'Treatment for enlarged male breasts based on the underlying cause and individual assessment.',
     image: gynecomastia,
     duration: '1.5 Hours',
     anesthesia: 'General or Local with Sedation',
@@ -205,8 +208,8 @@ export const beforeAfterCases: BeforeAfterCase[] = [
     age: '29 Years',
     timeframe: '4 Months Post-Op',
     description: 'Patient requested natural volume increase and upper pole fullness following weight loss. Dual-plane placement of 310cc cohesive silicone gel implants produced soft, youthful cleavage with natural motion.',
-    beforeImage: 'https://lh3.googleusercontent.com/aida/AP1WRLshifKlFc8CnDJu9dZUoL81ZwYFfZua6X7KxolhC-zfhO7lE4TeuJOAlDmwzvbqtQb-JWS8_NjsLbqu4ccINCezkDcYc8BnJ91ndNYjdypS5vpYgI3rb8K_1zwKWQ-453_3eh87HFYfbxtrQGXqwUA3PnpxnYTa44OWtjaVxc5SXDlhB_2BvMgotIEQ-b1g1kUY-6ddlG05FNj0PEWADnwo4Q5ZEtwKHa6Q6Qvx_-Wv8iVe_p-YLtLHkGU',
-    afterImage: 'https://lh3.googleusercontent.com/aida/AP1WRLshifKlFc8CnDJu9dZUoL81ZwYFfZua6X7KxolhC-zfhO7lE4TeuJOAlDmwzvbqtQb-JWS8_NjsLbqu4ccINCezkDcYc8BnJ91ndNYjdypS5vpYgI3rb8K_1zwKWQ-453_3eh87HFYfbxtrQGXqwUA3PnpxnYTa44OWtjaVxc5SXDlhB_2BvMgotIEQ-b1g1kUY-6ddlG05FNj0PEWADnwo4Q5ZEtwKHa6Q6Qvx_-Wv8iVe_p-YLtLHkGU',
+    beforeImage: before2,
+    afterImage: after2,
     keyOutcomes: [
       'Balanced C-cup proportions harmonized with shoulder width',
       'Soft natural palpation and dynamic drop',
@@ -221,8 +224,8 @@ export const beforeAfterCases: BeforeAfterCase[] = [
     age: '26 Years',
     timeframe: '3 Months Post-Op',
     description: 'Targeted removal of lower cheek fullness combined with submental fat aspiration created an elongated V-line jaw contour and highlighted natural cheekbones.',
-    beforeImage: 'https://lh3.googleusercontent.com/aida/AP1WRLvryRbbUkz0vpR5YWlscq2tgnJ59JwvI69-JAh13f5wxTBpIlFH-4j_ucIzrCgfLE2HiDYi9CdrVuLsCqzRTftCFjA8GGn0WOfY-7zLOqNDg7htk0kG2E6eQX8tdQBLLdfcy8J-5u7eUt-6iz_Am0InUq_KeUKBJyUr7Kl3sgkB9qVEyVVtWPefUqeT5JbyaBU8UhoF3oOMYvkYNTidJPDthRU0BvmdIZw1-yq1B7yiWt4ZPj1pPv8xlVo',
-    afterImage: 'https://lh3.googleusercontent.com/aida/AP1WRLvryRbbUkz0vpR5YWlscq2tgnJ59JwvI69-JAh13f5wxTBpIlFH-4j_ucIzrCgfLE2HiDYi9CdrVuLsCqzRTftCFjA8GGn0WOfY-7zLOqNDg7htk0kG2E6eQX8tdQBLLdfcy8J-5u7eUt-6iz_Am0InUq_KeUKBJyUr7Kl3sgkB9qVEyVVtWPefUqeT5JbyaBU8UhoF3oOMYvkYNTidJPDthRU0BvmdIZw1-yq1B7yiWt4ZPj1pPv8xlVo',
+    beforeImage: before3,
+    afterImage: after3,
     keyOutcomes: [
       'Defined sub-zygomatic hollow',
       'Sharp jawline definition with zero visible scar',
@@ -265,45 +268,63 @@ export const faqItems: FAQItem[] = [
   {
     id: 'faq-1',
     category: 'general',
-    question: 'How do I know if I am a suitable candidate for cosmetic surgery?',
-    answer: 'Ideal candidates are adults in overall good physical health, non-smokers (or willing to stop before and after surgery), maintaining a stable body weight, and possessing realistic expectations regarding what surgical techniques can achieve.'
+    question: 'Is plastic surgery safe?',
+    answer: ': Plastic surgery involves risks like any surgical procedure. Safety depends on factors such as the procedure, the patient’s health, proper evaluation, the surgical setting and appropriate post-operative care. A consultation helps determine the risks and suitability for an individual patient.'
   },
   {
     id: 'faq-2',
     category: 'procedure',
-    question: 'Where are the surgical procedures performed?',
-    answer: 'Surgeries are performed at Aakar Aesthetics State-of-the-Art Day-Care Surgical Suite or leading tertiary accredited partner hospitals in Nashik (like Sahyadri Hospital), equipped with ultra-clean laminar flow operating theaters and dedicated recovery staff.'
+    question: 'How do I choose a plastic surgeon in Nashik?',
+    answer: 'Check the doctor’s relevant qualifications and experience, understand where the procedure is performed, discuss the procedure and its risks, and make sure your questions are answered clearly. A consultation should help you understand whether the treatment is suitable for you.'
   },
   {
     id: 'faq-3',
     category: 'recovery',
-    question: 'What is the typical recovery timeline for body contouring or tummy tuck?',
-    answer: 'Most patients return to light daily activities and office work within 7 to 10 days. Compression garments are worn for 4-6 weeks to optimize skin retraction. Strenuous exercise or heavy lifting can usually be resumed at 4 to 6 weeks.'
+    question: 'What happens during the first plastic surgery consultation?',
+    answer: ' The consultation usually includes a discussion about your concerns, goals, relevant medical history, treatment options, expected recovery and the risks associated with the procedure. Recommendations should be based on your individual assessment.'
   },
   {
     id: 'faq-4',
     category: 'cost',
-    question: 'How much does plastic surgery cost in Nashik?',
-    answer: 'Surgical costs vary depending on the procedure complexity, specialized equipment (like VASER or implants), and facility tier. During your private consultation with Dr. Kiran Nerkar, you will receive an itemized, transparent cost estimate with no hidden fees.'
+    question: 'How long does recovery take after plastic surgery?',
+    answer: 'Recovery varies depending on the procedure and the individual patient. Some procedures may involve a shorter recovery period, while others require more time. Your surgeon can explain the expected recovery and activity restrictions for your specific treatment.'
   },
   {
     id: 'faq-5',
     category: 'general',
-    question: 'Will surgical scars be noticeable?',
-    answer: 'Plastic surgeons excel in placing incisions within natural skin folds, hair lines, or swimsuit boundaries. Dr. Nerkar utilizes precise multi-layer closure techniques and provides customized scar management therapies (silicone gels, laser) for discreet healing.'
+    question: 'Will plastic surgery results look natural?',
+    answer: 'The goal and treatment approach depend on the individual procedure and the patient’s anatomy. A detailed consultation helps discuss what may be realistically achievable and how the procedure can be planned around individual facial or body proportions.'
+  },
+  {
+    id: 'faq-6',
+    category: 'general',
+    question: 'How should I prepare for plastic surgery?',
+    answer: 'Preparation depends on the procedure and your health. Your surgeon may review your medical history, medications and other relevant factors and provide instructions before surgery. Follow the specific guidance given for your treatment.'
+  },
+  {
+    id: 'faq-7',
+    category: 'general',
+    question: 'When can I return to work after surgery?',
+    answer: 'The timeline depends on the type of procedure, the nature of your work and your individual recovery. Your surgeon can provide more specific guidance after assessing the procedure and your progress.'
+  },
+  {
+    id: 'faq-8',
+    category: 'general',
+    question: 'How do I book a consultation at Aakar Aesthetics?',
+    answer: 'You can contact Aakar Aesthetics by phone, WhatsApp or the enquiry form on this website to request a consultation.'
   }
 ];
 
 export const CLINIC_INFO = {
   name: 'Aakar Aesthetics',
   doctorName: 'Dr. Kiran Nerkar',
-  degrees: 'M.Ch. (Plastic Surgery), MS, DNB',
+  degrees: 'MBBS,DNB (Plastic Surgery)',
   tagline: 'Crafting Natural Elegance Through Surgical Precision',
-  phone: '+91 98220 12345',
-  whatsapp: '919822012345',
+  phone: '+91 9890844400',
+  whatsapp: '+91 9890844400',
   email: 'info@aakaraesthetics.com',
-  address: 'Aakar Aesthetics & Cosmetic Surgery Center, 2nd Floor, City Center Mall Road, Above HDFC Bank, College Road, Nashik, Maharashtra 422005',
-  hours: 'Mon - Sat: 10:00 AM - 7:30 PM | Sunday: By Appointment',
+  address: '406/B, 4th Floor, Sai Square Commercial Complex, Near Suyash Hospital, Mumbai Naka Nashik, Maharashtra',
+  hours: 'Mon - Sat: 9:00 AM - 8:00 PM | Sunday: By Appointment',
   googleRating: '4.9',
   reviewsCount: '480+'
 };

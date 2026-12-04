@@ -1,0 +1,12 @@
+Options -MultiViews
+
+RewriteEngine On
+RewriteBase /
+
+# Allow existing files and folders to load normally
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# React Router fallback
+RewriteRule ^ index.html [L]

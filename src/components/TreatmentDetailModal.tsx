@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Treatment } from '../types';
 import { X, Clock, ShieldCheck, Sparkles, CheckCircle2, UserCheck, Calendar, AlertCircle } from 'lucide-react';
 
@@ -9,11 +10,16 @@ interface TreatmentDetailModalProps {
 }
 
 export const TreatmentDetailModal: React.FC<TreatmentDetailModalProps> = ({
+  
   treatment,
   onClose,
   onBookTreatment
 }) => {
+
+    // Add this line
+  const navigate = useNavigate();
   if (!treatment) return null;
+  
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
@@ -101,10 +107,19 @@ export const TreatmentDetailModal: React.FC<TreatmentDetailModalProps> = ({
           {/* CTA Button */}
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <button
-              onClick={() => {
-                onClose();
-                onBookTreatment(treatment.title);
-              }}
+         onClick={() => {
+            onClose();
+
+            navigate("/contact", {
+              state: { treatment: treatment.title }
+            });
+
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth"
+            });
+          }}
+            
               className="flex-1 bg-[#456D30] text-white py-3.5 rounded-xl font-medium text-sm hover:bg-[#36671c] transition-all shadow-md flex items-center justify-center gap-2"
             >
               <Calendar className="w-4 h-4 text-[#D4AF37]" />

@@ -100,3 +100,5 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenAppointment }) => 
     </section>
   );
 };
+
+export default FAQSection;

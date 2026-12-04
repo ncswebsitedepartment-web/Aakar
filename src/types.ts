@@ -1,5 +1,33 @@
-export type PageView = 'home' | 'treatments' | 'doctor' | 'cases' | 'gallery' | 'contact';
+export type PageView = 'home' | 'about' | 'treatments' | 'doctor' | 'cases' | 'gallery' | 'contact' | 'buccal-fat' | 'blogs';
 
+export interface BlogSEO {
+  title: string;
+  description: string;
+  focusKeyword: string;
+  keywords: string[];
+  canonical: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+  twitterTitle: string;
+  twitterDescription: string;
+  robots?: string;
+}
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string[];
+  author: string;
+  date: string;
+  readTime: string;
+  category: string;
+  image: string;
+  tags: string[];
+  seo: BlogSEO;
+}
 export type TreatmentCategory = 'all' | 'breast' | 'body' | 'face' | 'reconstructive' | 'non-surgical';
 
 export interface Treatment {
